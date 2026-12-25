@@ -395,33 +395,43 @@
   color: var(--ink);
 }
 
-/* creases stay in the paper once it has been opened */
+/* creases stay in the paper once it has been opened. They sit in the gaps between lines
+   (--crease-1, --crease-2 are measured in demo.ts) and behind the words: the paper is its own
+   stacking context, so a z-index of -1 paints over the paper but under the text. */
+.sheet__flat {
+  isolation: isolate;
+}
 .sheet__creases {
   position: absolute;
   inset: 0;
+  z-index: -1;
   pointer-events: none;
-  border-radius: 2px;
+  border-radius: inherit;
   opacity: 0;
   transition: opacity 0.8s var(--ease-out);
+  --dark: rgba(11, 36, 28, 0.045);
+  --lit: rgba(255, 255, 255, 0.6);
 }
 .is-open .sheet__creases {
   opacity: 1;
 }
+.letter--card .sheet__creases {
+  --dark: rgba(74, 56, 32, 0.06);
+  --lit: rgba(255, 240, 220, 0.35);
+}
+/* a valley fold: a soft shadow just above the line, a thin highlight just below */
 .letter--agent .sheet__creases {
   background:
-    linear-gradient(180deg, transparent calc(33.333% - 7px), rgba(11, 36, 28, 0.055) calc(33.333% - 1px), rgba(255, 255, 255, 0.85) 33.333%, transparent calc(33.333% + 6px)),
-    linear-gradient(180deg, transparent calc(66.667% - 6px), rgba(255, 255, 255, 0.8) calc(66.667% - 1px), rgba(11, 36, 28, 0.065) 66.667%, transparent calc(66.667% + 7px)),
-    linear-gradient(180deg, rgba(11, 36, 28, 0) 0, rgba(11, 36, 28, 0.03) 33.3%, rgba(255, 255, 255, 0.05) 33.4%, rgba(11, 36, 28, 0.012) 66.6%, rgba(11, 36, 28, 0.035) 66.7%, rgba(11, 36, 28, 0) 100%);
+    linear-gradient(180deg, transparent calc(var(--crease-1, 33.333%) - 2.5px), var(--dark) calc(var(--crease-1, 33.333%) - 0.5px), var(--lit) calc(var(--crease-1, 33.333%) + 0.5px), transparent calc(var(--crease-1, 33.333%) + 2.5px)),
+    linear-gradient(180deg, transparent calc(var(--crease-2, 66.667%) - 2.5px), var(--lit) calc(var(--crease-2, 66.667%) - 0.5px), var(--dark) calc(var(--crease-2, 66.667%) + 0.5px), transparent calc(var(--crease-2, 66.667%) + 2.5px));
 }
+.letter--lead .sheet__creases,
 .letter--card .sheet__creases {
-  background:
-    linear-gradient(180deg, transparent calc(50% - 6px), rgba(74, 56, 32, 0.07) calc(50% - 1px), rgba(255, 240, 220, 0.4) 50%, transparent calc(50% + 5px)),
-    linear-gradient(180deg, rgba(74, 56, 32, 0) 0, rgba(74, 56, 32, 0.035) 49.9%, rgba(255, 240, 220, 0.06) 50%, rgba(74, 56, 32, 0) 100%);
+  background: linear-gradient(180deg, transparent calc(var(--crease-1, 50%) - 2.5px), var(--dark) calc(var(--crease-1, 50%) - 0.5px), var(--lit) calc(var(--crease-1, 50%) + 0.5px), transparent calc(var(--crease-1, 50%) + 2.5px));
 }
-.letter--lead .sheet__creases {
-  background:
-    linear-gradient(180deg, transparent calc(50% - 7px), rgba(11, 36, 28, 0.06) calc(50% - 1px), rgba(255, 255, 255, 0.7) 50%, transparent calc(50% + 6px)),
-    linear-gradient(180deg, rgba(11, 36, 28, 0) 0, rgba(11, 36, 28, 0.025) 49.9%, rgba(255, 255, 255, 0.04) 50%, rgba(11, 36, 28, 0) 100%);
+/* the moving panels show the creases through their own copy of the paper */
+.panel__content .sheet__creases {
+  display: none;
 }
 
 /* ---------- 3D panels (only while the paper moves) ---------- */

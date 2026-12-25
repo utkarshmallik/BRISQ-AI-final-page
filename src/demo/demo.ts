@@ -131,8 +131,12 @@ export function initDemo({ reduce, scrollTo }: Opts) {
     fold.className = "sheet__foldbtn";
     fold.textContent = "Fold";
     fold.setAttribute("aria-label", `Fold this ${def.who === "card" ? "card" : "email"}`);
-    flat.append(fold);
+    const creases = document.createElement("div");
+    creases.className = "sheet__creases";
+    creases.setAttribute("aria-hidden", "true");
+    flat.append(fold, creases);
     bind(li);
+    placeCreases(li);
   }
 
   function create(def: LetterDef) {
@@ -146,13 +150,82 @@ export function initDemo({ reduce, scrollTo }: Opts) {
         <article class="sheet">
           <div class="sheet__shadow" aria-hidden="true"></div>
           <div class="sheet__flat"></div>
-          <div class="sheet__creases" aria-hidden="true"></div>
           <div class="sheet__fold3d" aria-hidden="true" hidden></div>
         </article>
       </div>`;
     render(li);
     return li;
   }
+
+  /* ---------------- where the paper folds ---------------- */
+
+  /**
+   * Fold lines go in the gaps between lines of text, nearest to the thirds (agent letters)
+   * or the middle (notes and the card), so a crease never runs through a word.
+   */
+  function creaseCuts(li: HTMLElement): number[] {
+    const flat = li.querySelector<HTMLElement>(".sheet__flat")!;
+    const H = flat.offsetHeight;
+    const who = LETTERS[li.dataset.id!].who;
+    const targets = who === "agent" ? [H / 3, (2 * H) / 3] : [H / 2];
+    if (!H) return targets.map(Math.round);
+    const top0 = flat.getBoundingClientRect().top;
+    // every line of text, as [top, bottom] relative to the paper
+    const lines: [number, number][] = [];
+    const walk = document.createTreeWalker(flat, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.textContent!.trim() && !n.parentElement!.closest(".sheet__foldbtn") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    const range = document.createRange();
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      range.selectNodeContents(n);
+      for (const r of range.getClientRects()) if (r.height) lines.push([r.top - top0, r.bottom - top0]);
+    }
+    // rule lines (the subject underline, the card divider) count as ink too
+    flat.querySelectorAll<HTMLElement>(".sheet__subject, .card__meta").forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const y = el.classList.contains("sheet__subject") ? r.bottom - top0 : r.top - top0;
+      lines.push([y - 2, y + 2]);
+    });
+    lines.sort((a, b) => a[0] - b[0]);
+    const gaps: [number, number][] = [];
+    let reach = -Infinity;
+    for (const [t, b] of lines) {
+      // only gaps with room for the crease (about 5px of shading) plus air on both sides
+      if (reach > -Infinity && t - reach >= 9) gaps.push([reach, t]);
+      reach = Math.max(reach, b);
+    }
+    const minPanel = H * 0.18;
+    const cuts: number[] = [];
+    for (const target of targets) {
+      let best = target, score = Infinity;
+      for (const [a, b] of gaps) {
+        const c = (a + b) / 2;
+        if (c < minPanel || c > H - minPanel || (cuts.length && c - cuts[cuts.length - 1] < minPanel)) continue;
+        // nearest to the ideal place, with a nudge toward roomier gaps
+        const d = Math.abs(c - target) - (b - a) * 1.5;
+        if (d < score) (score = d), (best = c);
+      }
+      cuts.push(Math.round(best));
+    }
+    return cuts;
+  }
+
+  function placeCreases(li: HTMLElement) {
+    const flat = li.querySelector<HTMLElement>(".sheet__flat");
+    if (!flat || li.querySelector(".letter__body")?.hasAttribute("hidden")) return;
+    creaseCuts(li).forEach((c, i) => flat.style.setProperty(`--crease-${i + 1}`, `${c}px`));
+  }
+
+  // the words reflow when the width or the name changes, so the folds follow them
+  const creaseRO = new ResizeObserver((entries) => {
+    for (const e of entries) {
+      const li = (e.target as HTMLElement).closest<HTMLElement>(".letter");
+      if (li && !li.classList.contains("is-moving")) placeCreases(li);
+    }
+  });
+  new MutationObserver((recs) => {
+    for (const r of recs) r.addedNodes.forEach((n) => n instanceof HTMLElement && n.querySelectorAll(".sheet__flat").forEach((f) => creaseRO.observe(f)));
+  }).observe(stack, { childList: true });
 
   /* ---------------- the paper rig ---------------- */
 
@@ -168,7 +241,9 @@ export function initDemo({ reduce, scrollTo }: Opts) {
     fold3d.replaceChildren();
     const H = flat.offsetHeight;
     const who = LETTERS[li.dataset.id!].who;
-    const cuts = who === "agent" ? [0, Math.round(H / 3), Math.round((2 * H) / 3), H] : [0, Math.round(H / 2), H];
+    const inner = creaseCuts(li);
+    inner.forEach((c, i) => flat.style.setProperty(`--crease-${i + 1}`, `${c}px`));
+    const cuts = [0, ...inner, H];
     const anchorIndex = who === "lead" ? 0 : 1;
     const panels: Panel[] = [];
     for (let i = 0; i < cuts.length - 1; i++) {
@@ -553,8 +628,12 @@ export function initDemo({ reduce, scrollTo }: Opts) {
 
   /* ---------------- inputs ---------------- */
 
-  nameIn.addEventListener("input", () => bind());
-  areaIn.addEventListener("input", () => bind());
+  const rebind = () => {
+    bind();
+    stack.querySelectorAll<HTMLElement>(".letter.is-open:not(.is-moving)").forEach(placeCreases);
+  };
+  nameIn.addEventListener("input", rebind);
+  areaIn.addEventListener("input", rebind);
   root.querySelectorAll<HTMLInputElement>('input[name="intent"]').forEach((r) =>
     r.addEventListener("change", () => {
       if (!r.checked) return;
