@@ -354,3 +354,8 @@
   from { transform: translateY(10px); }
   to { transform: none; }
 }
+
+/* on the home page the street is about how we work, so the clinic's cross sign is left off */
+.street--how .sign-x {
+  display: none;
+}

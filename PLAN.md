@@ -1,13 +1,16 @@
-# Brisq AI: site plan (revision 3)
+# Brisq AI: site plan (revision 4, two pages)
 
 Static site, built with Vite + TypeScript, Three.js, GSAP/ScrollTrigger and Lenis, styled with plain CSS.
 Open questions live in `TODO.md`. No TODO text appears on the page.
 
 ## Audience and words
 
-The site is for any business that gets leads and books appointments. Real estate is the main
-example and the first packaged offer (Realtor Engine). Clinics and home services appear as
-further examples.
+Brisq AI is an **AI automation agency**. The home page must make that clear within five seconds.
+Realtor Engine (lead follow-up for real estate agents) is the first packaged offer and has its
+own page, `/realtor-engine/`, for agents who arrive from a message or an email.
+
+Copy never names specific tools, except Google Sheets on the Realtor Engine page. No invented
+clients, results or integrations. The dashboard is unfinished, so it is always labelled a preview.
 
 The site says **lead**, **message**, **visit** and **appointment**. It never says "enquiry" or "viewing".
 Clinic examples are routine check-ups only and never give medical advice.
@@ -49,39 +52,72 @@ Clinic examples are routine check-ups only and never give medical advice.
 
 ---
 
-## 1. Hero: the town at night
+## Pages and files
 
-Pinned for about 400vh on desktop and 300vh on mobile.
+| URL | File | Script |
+|---|---|---|
+| `/` | `index.html` | `src/home.ts` |
+| `/realtor-engine/` | `realtor-engine/index.html` | `src/realtor.ts` |
 
-### Scene
+Both are real HTML files in the build, so they open directly by URL on any static host. `/realtor-engine` (no slash) redirects to `/realtor-engine/` in dev and preview, through `public/_redirects` (Netlify, Cloudflare Pages) and `vercel.json`, and a one-line script on the home page catches hosts that serve the home page for unknown paths.
+
+Footer: Brisq AI, What we build, How we work, Realtor Engine, Book a call, year.
+Shared pieces (nav, mobile menu, video section, footer) live once in `partials/` and are
+included into both pages at build time. Shared start-up code is in `src/core.ts`.
+
+## Nav (both pages)
+
+Logo · What we build · How we work · Realtor Engine · **Book a call**
+
+- Desktop: links inline. Phones and narrow screens: a "Menu" button opens a full-screen forest
+  panel with the same links in large type, then Book a call. Esc or the close button shuts it;
+  focus stays inside while it is open.
+- On the Realtor Engine page "What we build" and "How we work" go to the home page sections.
+
+---
+
+# Page 1: Home (`/`)
+
+**Title:** Brisq AI | AI automation agency
+**Description:** Brisq AI is an automation agency. We build systems that answer leads, connect your tools and take repetitive work off your team.
+
+## 1. Hero: the town at night (unchanged scene and fly-through)
+
+- **H1:** The busywork gets done, even at 11:47 pm.
+- **Sub:** Brisq AI is an automation agency. We build systems that answer leads, connect your tools and take repetitive work off your team.
+- **Buttons:** Book a call · See what we build (scrolls to "What we build")
+- **Line A:** Every light is a job that got done without anyone staying late.
+- **Line B:** We find the repetitive work in your business and build a system to do it.
+
+### Hero Scene
 
 - A model plinth holding about 80 houses on desktop (30 on mobile), plus trees, along a few small streets.
 - Houses vary in width, depth, height and roof (gable, hip, flat). All are matte forest green, under a cool moon key light with real shadows.
 - The cream "b" building is in the centre. A clear avenue leads to the hole, which the camera flies down.
 - The hole holds a lamplight lantern disc.
 
-### Lights never run out
+### Hero Lights never run out
 
 - Scroll sets a target for how many houses are lit (from about 12% to 85%).
 - Envelopes light new houses until the target is met.
 - The oldest lit houses dim slowly, so the count holds steady and envelopes keep flying.
 - A lit house gets warm emissive windows and a soft pool of light on the ground.
 
-### Envelopes
+### Hero Envelopes
 
 - They leave the hole on arcs to an unlit house.
 - Each one is a cream envelope about the width of a small house door, with a visible flap line, so it reads as an envelope and not a dot.
 
-### Mouse
+### Hero Mouse
 
 - Small camera parallax.
 - A faint warm light follows the cursor over the model.
 
-### Bloom
+### Hero Bloom
 
 None. Bloom was removed for performance (it cost about a third of each frame for almost no visible effect). The lantern's warmth is painted into its texture.
 
-### Camera path
+### Hero Camera path
 
 Progress values are smoothed by a damped spring.
 
@@ -95,154 +131,148 @@ Progress values are smoothed by a damped spring.
 
 The fly-through must have no flash, no jump and no visible edge. Test it scrolling slowly, quickly and in reverse.
 
-### Copy
 
-- **H1:** Every lead gets an answer, even at 11:47 pm.
-- **Sub:** Brisq AI builds lead follow-up systems for businesses that run on appointments. New leads get an email reply straight away, then steady follow-up.
-- **Buttons:** Book a call · Try it as a lead
-- **Line A:** A reply goes out the moment someone gets in touch, whatever the hour.
-- **Line B:** Then the AI asks qualifying questions and keeps following up by email, until they're ready to book a time with you.
+## 2. What we build (paper; replaces "Built for businesses that book appointments")
 
----
+The fly-through lands on paper, so this section is on paper. One street-corner illustration in
+the street's flat style, three systems on one pavement line, no cards:
 
-## 2. "Be the lead": demo on paper
+| System | Drawing | Copy |
+|---|---|---|
+| **Lead follow-up** (most room) | The house; an envelope lands at its door and the windows light | Every new lead gets a reply, the right questions and steady follow-up by email. |
+| **Workflow automation** | Two buildings with a line strung between their roofs; sheets of paper travel along it from one to the other | Your tools pass information to each other, so nobody has to copy and paste it. |
+| **Ecommerce automation**, tagged *In development* | The shopfront with parcels at the door and scaffolding on one side | Follow up on abandoned carts and keep an eye on orders and stock. |
 
-**H2:** Be the lead for a minute.
+## 3. The demo, as one example (paper)
 
-**Intro:** Imagine you've just messaged a business at 11:47 pm. Add your name and see the emails you'd get back. This is a scripted example.
+- **H2:** Try one for yourself.
+- **Intro:** This is our lead follow-up system. Imagine you've just messaged a business at 11:47 pm. Add your name and see the emails you'd get back. This is a scripted example.
+- Same demo as before (Real estate / Clinic / Home services), businesses marked "(example)".
 
-**Inputs:** name (Sarah), area (Austin, shown only where it matters), and the business: Real estate / Clinic / Home services.
+## 4. The street: how we work (forest, pinned horizontal scroll)
 
-| Business | Example | Qualifying questions | Booked |
-|---|---|---|---|
-| Real estate | Jordan, Reid Homes | Budget, and when they hope to move | Call booked |
-| Clinic | Maya, Northside Clinic (routine check-up only) | New or returning patient, mornings or afternoons | Check-up booked |
-| Home services | Sam, Oakline Repairs (leaking tap) | Slow drip or steady leak, weekdays or weekends | Visit booked |
+Same street, same envelope and lighting. The clinic's cross sign is left off on this page.
 
-The area field is hidden for the clinic.
-
-Letters unfold from envelopes in 3D. Older letters fold down to a single line.
-
-### On load
-
-The lead's message is already on the desk. The instant reply with two qualifying questions arrives as soon as the desk comes into view. Follow-up 1 is queued.
-
-### Controls
-
-- **Skip to the next follow-up:** brings in follow-ups at 2, 5 and 9 days.
-- **Reply as {name}:**
-  1. {name} answers the questions.
-  2. The business replies, thanks them and offers Thursday at 10:30 am.
-  3. The button becomes **Accept Thursday, 10:30 am**.
-  4. Their acceptance appears, then the booked card unfolds (Thursday, 10:30 am, labelled example).
-  5. Follow-ups stop.
-- **Start over.**
-
-### Labelling
-
-*Example conversation. The businesses, times and wording are illustrative.*
-
----
-
-## 3. The street: forest, pinned horizontal scroll
-
-- Five filled, flat-colour SVG buildings that match the 3D town: forest-tone bodies, paper trims and lamplight windows. A mix: a house, a clinic, a shopfront, a townhouse and an office.
-- An envelope carries the light along the street. As it reaches each building, the windows light up one by one and a pool of light settles at the door.
-- Captions sit on solid forest under each building, at full contrast at every scroll position.
-- Reduced motion: no pin; the buildings and captions stack, all lit.
-
-**H2:** What happens when a lead comes in.
+- **H2:** How we work with you.
 
 | Step | Copy |
 |---|---|
-| A lead comes in. | Someone gets in touch, at whatever hour suits them. |
-| It gets a reply. | An email goes back straight away, while they're still thinking about it. |
-| It gets qualified. | The AI asks qualifying questions, so you know who's serious before you spend time. |
-| It gets followed up. | Steady follow-up emails keep the conversation going, so nobody goes cold because you were busy. |
-| It gets booked. | When they're interested, they book an appointment. You turn up to the conversation. |
+| We talk. | You show us where the time goes. |
+| We map it. | We agree what to automate and what stays with you. |
+| We build it. | We connect it to the tools you already use. |
+| We test it. | You see it working before it goes live. |
+| We switch it on. | The work starts getting done. |
+
+## 5. Realtor Engine video (see "Video section" below)
+
+- **H2:** Watch Realtor Engine handle a lead.
+- **Line:** Our first packaged offer: lead follow-up for real estate agents.
+- **Link:** See Realtor Engine → `/realtor-engine/`
+
+## 6. Questions (paper)
+
+H2 "Questions" on the left, the list on the right (one column on phones). No founder block.
+
+1. **What do you automate?** Work that follows the same steps every time. Today that means replying to new leads and following them up by email, and passing information between the tools you already use. Ecommerce automation, for abandoned carts, orders and stock, is in development.
+2. **Do I need any technical knowledge?** No. We build the system, connect it to your tools and test it with you. You see it working before it goes live.
+3. **What does it cost?** It depends on the system. Book a call, tell us what you'd like to take off your plate, and we'll price it for your business. Realtor Engine has fixed prices on its page.
+4. **Do you only work with real estate?** No. Realtor Engine, for real estate agents, is our first packaged offer. We build systems for other businesses too.
+
+## 7. Sunrise ending and footer
+
+- **H2:** What should we take off your plate?
+- Button: Book a call. Footer: logo, Book a call link, year.
+
+No pricing and no dashboard on the home page. The dashboard only appears inside the video.
 
 ---
 
-## 4. Dashboard: on paper
+# Page 2: Realtor Engine (`/realtor-engine/`)
 
-- A Brisq-branded product frame that looks like a tool someone opens every day, tagged "Example data".
-- 12 example leads, mixed: mostly real estate, plus clinic and home-services leads. No lead sources (not confirmed yet).
-- Filters: All / Needs you / Following up / Booked, with FLIP row animation when the filter changes.
-- Selecting a row shows that lead's timeline (message received, reply sent, follow-ups, booked).
-- Mobile: rows become a readable list, not a squashed table.
+**Title:** Realtor Engine | Lead follow-up for real estate agents | Brisq AI
+**Description:** Realtor Engine replies to new leads, asks qualifying questions, follows up by email and helps them book a time with you.
+
+## 1. Short hero (forest, a still picture of the town: no 3D, no pin)
+
+- **H1:** Every lead gets an answer, even at 11:47 pm.
+- **Sub:** Realtor Engine replies to new leads, asks qualifying questions, follows up by email and helps them book a time with you.
+- **Buttons:** Book a call · Watch the demo (scrolls to the video)
+- The picture is a rendered still of the hero town, with a phone crop. About 90% of the screen tall.
+
+## 2. Video section (directly after the hero)
+
+- **H2:** Watch Realtor Engine handle a lead.
+
+## 3. Demo, set to real estate (paper)
+
+- **H2:** Be the lead for a minute.
+- **Intro:** Imagine you've just messaged an agent at 11:47 pm. Add your name and see the emails you'd get back. This is a scripted example.
+- The business picker is removed; it is always Reid Homes (example).
+
+## 4. The street: what happens when a lead comes in (forest)
+
+Original copy: A lead comes in / It gets a reply / It gets qualified / It gets followed up / It gets booked.
+
+## 5. Dashboard preview (paper)
+
 - **H2:** Every lead, in one place.
-- **Body:** Each lead is tracked in Google Sheets, with a Brisq dashboard on top. You can see who has replied, who is being followed up, and who has booked.
+- **Body:** Today, every lead is tracked in a Google Sheet, so you can see who has replied, who is being followed up and who has booked. We're building this dashboard to sit on top of it.
+- Tag on the frame: **Preview · example data**. All twelve example leads are real estate.
+- Foot: Preview with made-up names and times, to show how the dashboard will work.
 
----
+## 6. Pricing (lamplight, unchanged)
 
-## 5. Built for businesses that book appointments: forest
+Flat $2,000 · Shared $1,000 + $100 per booked appointment · Pay per booking $200 per booked appointment.
+Slider 0–25 from 6, tie at 10, "Not in real estate?" line, Book a call.
 
-**H2:** Built for businesses that book appointments.
+## 7. Questions (paper)
 
-**Body:** Real estate is our first packaged offer. The same follow-up system can be set up for other businesses where a new lead turns into a booked appointment, such as a clinic booking routine check-ups or a home-services team booking visits.
+Same layout as on home. Realtor questions:
 
-Three short examples, each a plain sentence (no icon cards):
-- **Real estate:** a buyer asks about a home, gets answers, and books a call.
-- **Clinics:** someone asks about a routine check-up and books a time.
-- **Home services:** someone needs a repair and books a visit.
-
----
-
-## 6. Pricing: lamplight ground, ink text, USD only
-
-**H2:** Realtor Engine, three ways to pay.
-
-| Option | Price | Description |
-|---|---|---|
-| Flat | $2,000 a month | |
-| Shared | $1,000 a month + $100 per booked appointment | "A lower fixed fee, with part of the cost tied to results." Never called the cheapest or best value. |
-| Pay per booking | $0 a month + $200 per booked appointment | |
-
-- A slider (0–25, starting at 6) drives three bars on one shared scale and names the option that costs the least. Shared is never the lowest on its own, so it is never named.
-- At 10, all three cost $2,000, shown as a tie: "all three cost $2,000 a month".
-- Button: Book a call.
-- Under the plans: "Not in real estate? Book a call and we'll price it for your business."
-
----
-
-## 7. Founder and questions: on paper
-
-There's no photo. The section is a typographic layout: large serif initials "UM" with the lamplight dot, the note, and a signature line (Utkarsh Mallik, Founder, Brisq AI).
-
-**H2:** You'll work with Utkarsh.
-
-**Body:** "I build every system myself. The person you speak to on the call is the person who sets yours up."
-
-### FAQ
-
-The FAQ is an accordion with four questions.
-
-1. **How does Brisq AI contact my leads?** By email. New leads get a reply straight away, then steady follow-up emails.
-2. **Where are my leads tracked?** In Google Sheets, with a Brisq dashboard on top.
+1. **How does Realtor Engine contact my leads?** By email. New leads get a reply straight away, then steady follow-up emails.
+2. **Where are my leads tracked?** In a Google Sheet that tracks every lead. A Brisq dashboard is in development.
 3. **What happens when a lead is interested?** They book an appointment with you.
-4. **Do you only work with real estate?** No. Real estate is our first packaged offer, but the same follow-up system can be set up for other businesses that book appointments.
+4. **Do I need any technical knowledge?** No. We set it up, connect it and test it with you before it goes live.
+
+## 8. Sunrise ending and footer
+
+- **H2:** Let's answer your next lead. Button: Book a call.
 
 ---
 
-## 8. Closing: the town at sunrise
+# Video section (one component, both pages)
 
-- The hero's own scene with a "sunrise" palette: pale sky, cream houses and a forest "b", with long soft shadows from one low sun. Built when the section gets near; it renders only while on screen, and only when scrolling moves it.
-- **H2:** Let's answer your next lead.
-- Button: Book a call.
-- **Footer:** logo, Book a call link, © 2026 Brisq AI.
+Files: `public/video/realtor-engine-demo-1080.mp4` (desktop), `realtor-engine-demo-720.mp4`
+(phones), `realtor-engine-poster.jpg`. 16:9, 48 s, voiceover, captions burned in, background #0E261B.
 
----
+### Design
 
-## Meta
+- A building front at night in the street's flat style, on forest. Its largest window is the
+  video: 16:9, up to about 1100px wide. Inside is filled with #0E261B so the video has no edge.
+- Slim cream frame, a sill, a soft painted pool of lamplight under the sill. Smaller windows
+  around it (a row above, a column each side on desktop), a cornice on top, pavement below.
+- As it scrolls in (once, no pin): the small windows light one by one, and a cream blind lifts
+  to reveal the video.
+- Phones: the window is nearly full width, the side columns go, one short row of windows stays.
+- Controls sit **under** the window, on the sill, so they never cover the captions:
+  **Watch with sound** (restarts from the start, unmuted), play/pause, mute, a slim progress bar,
+  time, fullscreen. All keyboard and touch operable, 44px targets.
+- **Note:** Example lead and sample data. The dashboard shown is a preview.
 
-- **Title:** Brisq AI | Lead follow-up systems
-- **Description:** Brisq AI builds lead follow-up systems for businesses that run on appointments. New leads get an email reply straight away, then steady follow-up.
-- Open Graph image and favicon from the "b" mark.
+### Playback
+
+- Nothing but the poster loads until the section is within about one screen.
+- Starts with sound once the blind is up and at least half the video is visible. Browsers refuse sound until the visitor has tapped or pressed a key on the page; until then it plays muted and the first tap or key turns the sound on. Pauses when it leaves.
+  Resumes on return unless the visitor paused it. No loop.
+- At the end: the poster comes back with **Watch again** and **Book a call**.
+- If the browser blocks autoplay, a play button shows on the poster.
+- Reduced motion: no blind, no autoplay, windows already lit, the poster and a play button.
+- While the video plays, the 3D scenes (hero and sunrise) stop rendering.
 
 ## Process
 
-1. Build the hero.
-2. Take Playwright screenshots at 1440 and 390, at 0/25/50/75/90/100% of the hero.
+1. Commit a backup before each restructure.
+2. Take Playwright screenshots of both pages at 1440 and 390 (video: blind closed, half open, playing, finished).
 3. Critique, fix, then show.
 4. Build the remaining sections one at a time with the same check.
 5. Final pass on performance, mobile, accessibility and copy.

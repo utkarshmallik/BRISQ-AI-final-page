@@ -2,9 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // /realtor-engine (no slash) is the Realtor Engine page, even on hosts that serve this page for unknown paths
+      if (/^\/realtor-engine$/.test(location.pathname)) location.replace("/realtor-engine/" + location.search + location.hash);
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Brisq AI | Lead follow-up systems</title>
-    <meta name="description" content="Brisq AI builds lead follow-up systems for businesses that run on appointments. New leads get an email reply straight away, then steady follow-up." />
+    <title>Brisq AI | AI automation agency</title>
+    <meta name="description" content="Brisq AI is an automation agency. We build systems that answer leads, connect your tools and take repetitive work off your team." />
     <meta name="theme-color" content="#0F3D2E" />
     <link rel="canonical" href="https://brisqai.in/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -12,26 +16,15 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://brisqai.in/" />
-    <meta property="og:title" content="Brisq AI | Lead follow-up systems" />
-    <meta property="og:description" content="New leads get an email reply straight away, then steady follow-up." />
+    <meta property="og:title" content="Brisq AI | AI automation agency" />
+    <meta property="og:description" content="Brisq AI is an automation agency. We build systems that answer leads, connect your tools and take repetitive work off your team." />
     <meta property="og:image" content="https://brisqai.in/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-
-    <header class="nav" data-theme="dark">
-      <a class="nav__brand" href="#top" aria-label="Brisq AI, back to top">
-        <svg class="logo-mark" viewBox="0 0 10.2 12" aria-hidden="true" focusable="false">
-          <rect x="0" y="0" width="3" height="12" />
-          <path fill-rule="evenodd" d="M3.45 5H6.7a3.5 3.5 0 0 1 0 7H3.45ZM6.7 6.75a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5Z" />
-        </svg>
-        <span class="logo-word">Brisq AI</span>
-      </a>
-      <a class="btn btn--small" href="https://cal.id/utkarsh-mallik/lead-appointment-booking">Book a call</a>
-    </header>
+    <!-- @include partials/nav.html -->
 
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
@@ -85,25 +78,46 @@
           <div class="hero__wash" aria-hidden="true"></div>
 
           <div class="hero__copy">
-            <h1 id="hero-title" class="hero__title">Every lead gets an answer, even at 11:47&nbsp;pm.</h1>
-            <p class="hero__sub">Brisq AI builds lead follow-up systems for businesses that run on appointments. New leads get an email reply straight away, then steady follow-up.</p>
+            <h1 id="hero-title" class="hero__title">The busywork gets done, even at 11:47&nbsp;pm.</h1>
+            <p class="hero__sub">Brisq AI is an automation agency. We build systems that answer leads, connect your tools and take repetitive work off your team.</p>
             <div class="hero__actions">
               <a class="btn btn--lamp" href="https://cal.id/utkarsh-mallik/lead-appointment-booking">Book a call</a>
-              <a class="btn btn--line" href="#demo" data-scroll>Try it as a lead</a>
+              <a class="btn btn--line" href="#what">See what we build</a>
             </div>
           </div>
 
           <div class="hero__lines">
-            <p class="hero__line" data-line="a">A reply goes out the moment someone gets in touch, whatever the hour.</p>
-            <p class="hero__line" data-line="b">Then the AI asks qualifying questions and keeps following up by email, until they’re ready to book a time with you.</p>
+            <p class="hero__line" data-line="a">Every light is a job that got done without anyone staying late.</p>
+            <p class="hero__line" data-line="b">We find the repetitive work in your business and build a system to do it.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="appt appt--overlap" id="what" data-nav="light" aria-labelledby="what-title">
+        <h2 id="what-title" class="appt__title">What we build.</h2>
+        <div class="appt__scene">
+          <div class="appt__art appt__art--estate" data-appt="estate"></div>
+          <div class="appt__art appt__art--flow" data-appt="flow"></div>
+          <div class="appt__art appt__art--shop" data-appt="shop"></div>
+          <div class="appt__text appt__text--estate">
+            <h3>Lead follow-up</h3>
+            <p>Every new lead gets a reply, the right questions and steady follow-up by email.</p>
+          </div>
+          <div class="appt__text appt__text--flow">
+            <h3>Workflow automation</h3>
+            <p>Your tools pass information to each other, so nobody has to copy and paste it.</p>
+          </div>
+          <div class="appt__text appt__text--shop">
+            <h3>Ecommerce automation <span class="appt__tag">In development</span></h3>
+            <p>Follow up on abandoned carts and keep an eye on orders and stock.</p>
           </div>
         </div>
       </section>
 
       <section class="demo" id="demo" data-nav="light" aria-labelledby="demo-title">
         <div class="demo__head">
-          <h2 id="demo-title" class="demo__title">Be the lead for a minute.</h2>
-          <p class="demo__lede">Imagine you’ve just messaged a business at 11:47 pm. Add your name and see the emails you’d get back. This is a scripted example.</p>
+          <h2 id="demo-title" class="demo__title">Try one for yourself.</h2>
+          <p class="demo__lede">This is our lead follow-up system. Imagine you’ve just messaged a business at 11:47 pm. Add your name and see the emails you’d get back. This is a scripted example.</p>
         </div>
 
         <div class="demo__body">
@@ -143,9 +157,9 @@
         </div>
       </section>
 
-      <section class="street" id="street" data-nav="dark" aria-labelledby="street-title">
+      <section class="street street--how" id="how" data-nav="dark" aria-labelledby="street-title">
         <div class="street__frame">
-          <h2 id="street-title" class="street__title">What happens when a lead comes in.</h2>
+          <h2 id="street-title" class="street__title">How we work with you.</h2>
           <div class="street__far" aria-hidden="true"></div>
           <div class="street__track">
             <div class="street__ground" aria-hidden="true"></div>
@@ -159,148 +173,32 @@
             <div class="carrier" aria-hidden="true"><div class="carrier__pool"></div><div class="carrier__body"></div></div>
           </div>
           <ol class="street__captions">
-            <li class="cap is-current"><h3>A lead comes in.</h3><p>Someone gets in touch, at whatever hour suits them.</p></li>
-            <li class="cap"><h3>It gets a reply.</h3><p>An email goes back straight away, while they’re still thinking about it.</p></li>
-            <li class="cap"><h3>It gets qualified.</h3><p>The AI asks qualifying questions, so you know who’s serious before you spend time.</p></li>
-            <li class="cap"><h3>It gets followed up.</h3><p>Steady follow-up emails keep the conversation going, so nobody goes cold because you were busy.</p></li>
-            <li class="cap"><h3>It gets booked.</h3><p>When they’re interested, they book an appointment. You turn up to the conversation.</p></li>
+            <li class="cap is-current"><h3>We talk.</h3><p>You show us where the time goes.</p></li>
+            <li class="cap"><h3>We map it.</h3><p>We agree what to automate and what stays with you.</p></li>
+            <li class="cap"><h3>We build it.</h3><p>We connect it to the tools you already use.</p></li>
+            <li class="cap"><h3>We test it.</h3><p>You see it working before it goes live.</p></li>
+            <li class="cap"><h3>We switch it on.</h3><p>The work starts getting done.</p></li>
           </ol>
         </div>
       </section>
 
-      <section class="dash" id="dashboard" data-nav="light" aria-labelledby="dash-title">
-        <div class="dash__intro">
-          <h2 id="dash-title">Every lead, in one place.</h2>
-          <p>Each lead is tracked in Google Sheets, with a Brisq dashboard on top. You can see who has replied, who is being followed up, and who has booked.</p>
+      <section class="vid" id="realtor-engine" data-nav="dark" aria-labelledby="realtor-engine-title">
+        <div class="vid__head">
+          <h2 id="realtor-engine-title">Watch Realtor Engine handle a lead.</h2>
+          <p>Our first packaged offer: lead follow-up for real estate agents.</p>
+          <a class="vid__link" href="/realtor-engine/">See Realtor Engine <span aria-hidden="true">→</span></a>
         </div>
-
-        <div class="dash__app">
-          <div class="dash__bar">
-            <span class="dash__brand">
-              <svg class="logo-mark" viewBox="0 0 10.2 12" aria-hidden="true" focusable="false">
-                <rect x="0" y="0" width="3" height="12" />
-                <path fill-rule="evenodd" d="M3.45 5H6.7a3.5 3.5 0 0 1 0 7H3.45ZM6.7 6.75a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5Z" />
-              </svg>
-              <span>Leads</span>
-            </span>
-            <span class="dash__tag">Example data</span>
-          </div>
-
-          <div class="dash__tools">
-            <div class="dash__filters" role="group" aria-label="Show leads">
-              <button type="button" data-filter="all" aria-pressed="true">All <span class="dash__n"></span></button>
-              <button type="button" data-filter="needs" aria-pressed="false">Needs you <span class="dash__n"></span></button>
-              <button type="button" data-filter="following" aria-pressed="false">Following up <span class="dash__n"></span></button>
-              <button type="button" data-filter="booked" aria-pressed="false">Booked <span class="dash__n"></span></button>
-            </div>
-            <p class="dash__shown" data-shown aria-live="polite"></p>
-          </div>
-
-          <div class="dash__body">
-            <div class="dash__table">
-              <div class="dash__cols" aria-hidden="true">
-                <span>Lead</span><span>About</span><span>Status</span><span>Last activity</span><span>Next</span>
-              </div>
-              <ul class="dash__rows" aria-label="Example leads"></ul>
-            </div>
-            <aside class="dash__side" aria-label="Selected lead">
-              <div class="dash__detail" id="dash-detail" hidden></div>
-            </aside>
-          </div>
-
-          <p class="dash__foot">Names, businesses and times are made up to show how the dashboard works.</p>
-        </div>
+        <!-- @include partials/video.html -->
       </section>
 
-      <section class="appt" id="appointments" data-nav="dark" aria-labelledby="appt-title">
-        <h2 id="appt-title" class="appt__title">Built for businesses that book appointments.</h2>
-        <div class="appt__scene">
-          <div class="appt__art appt__art--estate" data-appt="estate"></div>
-          <div class="appt__art appt__art--clinic" data-appt="clinic"></div>
-          <div class="appt__art appt__art--home" data-appt="home"></div>
-          <div class="appt__text appt__text--estate">
-            <h3>Real estate</h3>
-            <p>Realtor Engine is our first packaged offer. It replies to new leads, asks qualifying questions, follows up by email and helps them book a time with you.</p>
-          </div>
-          <div class="appt__text appt__text--clinic">
-            <h3>Clinics</h3>
-            <p>Reply to new patients who ask about an appointment, even after you’ve closed.</p>
-          </div>
-          <div class="appt__text appt__text--home">
-            <h3>Home services</h3>
-            <p>Answer job requests while you’re out on another job.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="price" id="pricing" data-nav="lamp" aria-labelledby="price-title">
-        <div class="price__inner">
-          <div class="price__head">
-            <h2 id="price-title">Realtor Engine, three ways to pay.</h2>
-            <p class="price__lede">Pick the one that suits how many appointments you expect. All prices are in US dollars, per month.</p>
-          </div>
-
-          <div class="price__calc">
-            <div class="price__control">
-              <label class="price__label" for="bookings">Booked appointments a month</label>
-              <output class="price__count" for="bookings" data-count>6</output>
-              <input class="price__range" id="bookings" type="range" min="0" max="25" step="1" value="6" aria-describedby="price-result" />
-              <div class="price__ticks" aria-hidden="true"><span>0</span><span class="tie" style="--at: 0.4">10</span><span>25</span></div>
-            </div>
-
-            <ul class="price__plans" aria-label="Monthly cost of each option">
-              <li class="plan" data-plan="flat">
-                <div class="plan__words">
-                  <h3>Flat</h3>
-                  <p>$2,000 a month</p>
-                </div>
-                <div class="plan__bar" aria-hidden="true"><span></span></div>
-                <p class="plan__total"><span data-total>$2,000</span><span class="plan__per"> a month</span></p>
-              </li>
-              <li class="plan" data-plan="shared">
-                <div class="plan__words">
-                  <h3>Shared</h3>
-                  <p>$1,000 a month + $100 per booked appointment</p>
-                  <p class="plan__note">A lower fixed fee, with part of the cost tied to results.</p>
-                </div>
-                <div class="plan__bar" aria-hidden="true"><span></span></div>
-                <p class="plan__total"><span data-total>$1,600</span><span class="plan__per"> a month</span></p>
-              </li>
-              <li class="plan" data-plan="per">
-                <div class="plan__words">
-                  <h3>Pay per booking</h3>
-                  <p>$0 a month + $200 per booked appointment</p>
-                </div>
-                <div class="plan__bar" aria-hidden="true"><span></span></div>
-                <p class="plan__total"><span data-total>$1,200</span><span class="plan__per"> a month</span></p>
-              </li>
-            </ul>
-            <p class="price__result" id="price-result" aria-live="polite" data-result></p>
-          </div>
-
-          <div class="price__foot">
-            <p>Not in real estate? Book a call and we’ll price it for your business.</p>
-            <a class="btn btn--ink" href="https://cal.id/utkarsh-mallik/lead-appointment-booking">Book a call</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="founder" id="founder" data-nav="light" aria-labelledby="founder-title">
-        <div class="founder__inner">
-          <div class="founder__note">
-            <div class="founder__mark" aria-hidden="true"></div>
-            <h2 id="founder-title">You’ll work with Utkarsh.</h2>
-            <p class="founder__body">“I build every system myself. The person you speak to on the call is the person who sets yours up.”</p>
-            <p class="founder__sign"><span class="founder__name">Utkarsh Mallik</span><span class="founder__role">Founder, Brisq AI</span></p>
-          </div>
-          <div class="faq">
-            <h3 class="faq__title">Questions</h3>
-            <div class="faq__list">
-              <details class="faq__item"><summary>How does Brisq AI contact my leads?</summary><div class="faq__a"><p>By email. New leads get a reply straight away, then steady follow-up emails.</p></div></details>
-              <details class="faq__item"><summary>Where are my leads tracked?</summary><div class="faq__a"><p>In Google Sheets, with a Brisq dashboard on top.</p></div></details>
-              <details class="faq__item"><summary>What happens when a lead is interested?</summary><div class="faq__a"><p>They book an appointment with you.</p></div></details>
-              <details class="faq__item"><summary>Do you only work with real estate?</summary><div class="faq__a"><p>No. Real estate is our first packaged offer, but the same follow-up system can be set up for other businesses that book appointments.</p></div></details>
-            </div>
+      <section class="qa" id="questions" data-nav="light" aria-labelledby="questions-title">
+        <div class="qa__inner">
+          <h2 id="questions-title" class="qa__title">Questions</h2>
+          <div class="faq__list">
+              <details class="faq__item"><summary>What do you automate?</summary><div class="faq__a"><p>Work that follows the same steps every time. Today that means replying to new leads and following them up by email, and passing information between the tools you already use. Ecommerce automation, for abandoned carts, orders and stock, is in development.</p></div></details>
+              <details class="faq__item"><summary>Do I need any technical knowledge?</summary><div class="faq__a"><p>No. We build the system, connect it to your tools and test it with you. You see it working before it goes live.</p></div></details>
+              <details class="faq__item"><summary>What does it cost?</summary><div class="faq__a"><p>It depends on the system. Book a call, tell us what you’d like to take off your plate, and we’ll price it for your business. Realtor Engine has fixed prices <a href="/realtor-engine/#pricing">on its page</a>.</p></div></details>
+              <details class="faq__item"><summary>Do you only work with real estate?</summary><div class="faq__a"><p>No. Realtor Engine, for real estate agents, is our first packaged offer. We build systems for other businesses too.</p></div></details>
           </div>
         </div>
       </section>
@@ -312,24 +210,14 @@
           <div class="close__sky" aria-hidden="true"></div>
         </div>
         <div class="close__copy">
-          <h2 id="close-title">Let’s answer your next lead.</h2>
+          <h2 id="close-title">What should we take off your plate?</h2>
           <a class="btn btn--ink" href="https://cal.id/utkarsh-mallik/lead-appointment-booking">Book a call</a>
         </div>
       </section>
     </main>
 
-    <footer class="foot">
-      <a class="foot__brand" href="#top" aria-label="Brisq AI, back to top">
-              <svg class="logo-mark" viewBox="0 0 10.2 12" aria-hidden="true" focusable="false">
-                <rect x="0" y="0" width="3" height="12" />
-                <path fill-rule="evenodd" d="M3.45 5H6.7a3.5 3.5 0 0 1 0 7H3.45ZM6.7 6.75a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5Z" />
-              </svg>
-        <span>Brisq AI</span>
-      </a>
-      <a class="foot__link" href="https://cal.id/utkarsh-mallik/lead-appointment-booking">Book a call</a>
-      <p class="foot__year">© <span data-year>2026</span> Brisq AI</p>
-    </footer>
+    <!-- @include partials/footer.html -->
 
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/home.ts"></script>
   </body>
 </html>

@@ -1,86 +1,31 @@
-/* ================= Founder and questions: on paper ================= */
+/* ================= Questions: on paper ================= */
 
-.founder {
+.qa {
   position: relative;
   z-index: 3;
   background: var(--paper);
   color: var(--ink);
   padding: clamp(100px, 12vw, 170px) var(--pad);
 }
-.founder__inner {
+/* the headline holds the left, the list the right: a complete row, no empty column */
+.qa__inner {
   max-width: 1240px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 64px clamp(48px, 7vw, 120px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px clamp(48px, 7vw, 120px);
   align-items: start;
 }
-.founder__mark {
-  display: inline-block;
-  margin-bottom: clamp(36px, 4vw, 56px);
-  line-height: 0;
-  position: relative;
-}
-.founder__initials {
-  display: block;
-  font-family: var(--serif);
-  font-size: clamp(110px, 11vw, 160px);
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: var(--forest);
-}
-.founder__mark::after {
-  /* the lamplight dot, as in the b's bowl */
-  content: "";
-  position: absolute;
-  right: -20px;
-  bottom: 4px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--lamp);
-}
-.founder h2 {
+.qa__title {
   font-size: clamp(34px, 4.2vw, 60px);
   line-height: 1.06;
   letter-spacing: -0.015em;
-  max-width: 12ch;
 }
-.founder__body {
-  margin-top: 28px;
-  font-family: var(--serif);
-  font-size: clamp(22px, 2vw, 28px);
-  line-height: 1.4;
-  max-width: 26ch;
-}
-.founder__sign {
-  margin-top: 32px;
-  padding-top: 18px;
-  border-top: 1.5px solid var(--moss);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  max-width: 320px;
-}
-.founder__name {
-  font-weight: 600;
-  font-size: 17px;
-}
-.founder__role {
-  color: var(--ink-soft);
-  font-size: 15px;
+.faq__list {
+  border-top: 1.5px solid var(--ink);
 }
 
-/* questions */
-.faq {
-  padding-top: 8px;
-}
-.faq__title {
-  font-size: clamp(24px, 2.2vw, 30px);
-  line-height: 1.2;
-  padding-bottom: 18px;
-  border-bottom: 1.5px solid var(--ink);
-}
+/* the list */
 .faq__item {
   border-bottom: 1px solid rgba(11, 36, 28, 0.2);
 }
@@ -133,16 +78,13 @@
 }
 
 @media (max-width: 860px) {
-  .founder__inner {
+  .qa__inner {
     grid-template-columns: 1fr;
   }
 }
 @media (max-width: 760px) {
-  .founder h2 {
+  .qa__title {
     font-size: 34px;
-  }
-  .founder__initials {
-    font-size: 100px;
   }
   .faq__a p {
     padding-right: 8px;

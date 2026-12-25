@@ -212,3 +212,30 @@
     font-size: 16px;
   }
 }
+
+/* ---------- Realtor Engine page: a shorter hero with a still of the town (no 3D) ---------- */
+.hero--still .hero__stage {
+  height: 92vh;
+  height: 92svh;
+  min-height: 600px;
+  max-height: 1000px;
+}
+.hero__still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 60%;
+  display: block;
+}
+@media (max-width: 760px) {
+  .hero--still .hero__stage {
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+  }
+  .hero__still img {
+    object-position: 50% 100%;
+  }
+}

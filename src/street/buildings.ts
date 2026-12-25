@@ -64,7 +64,7 @@ function clinic(): Building {
     <rect x="14" y="58" width="282" height="12" fill="${ROOF}"/>
     <rect x="14" y="68" width="282" height="3" fill="${TRIM}" fill-opacity=".7"/>
     <rect x="112" y="80" width="86" height="28" rx="3" fill="${TRIM}"/>
-    <rect x="150" y="85" width="10" height="18" fill="${BODY}"/><rect x="146" y="89" width="18" height="10" fill="${BODY}"/>`;
+    <g class="sign-x"><rect x="150" y="85" width="10" height="18" fill="${BODY}"/><rect x="146" y="89" width="18" height="10" fill="${BODY}"/></g>`;
   for (let i = 0; i < 4; i++) s += pane(40 + i * 64, 122, 40, 30);
   s += `
     <rect x="114" y="160" width="82" height="7" fill="${TRIM}" fill-opacity=".85"/>

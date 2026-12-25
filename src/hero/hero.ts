@@ -1,6 +1,7 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { TownScene } from "./scene";
+import { media } from "../lib/media";
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const ss = (a: number, b: number, v: number) => {
@@ -160,7 +161,7 @@ export function initHero({ reduce }: { reduce: boolean }): HeroHandle {
       if (!scene) return;
       const dt = spring(deltaMs);
 
-      if (!visible) return;
+      if (!visible || media.playing) return; // off screen, or the demo video is playing
       scene.update(ps, dt, true); // camera + bookkeeping are cheap; keep them current
       applyDom(ps);
       if (paper) return; // the screen is solid paper: nothing to draw

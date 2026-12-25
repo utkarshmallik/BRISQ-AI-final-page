@@ -793,7 +793,7 @@ export class TownScene {
 
     // lens shift: frame the b off-centre on the opening view, centred by the orbit
     const k = this.sunrise ? 0 : 1 - ss(0.02, 0.24, p);
-    if (this.sunrise) this.shift.set(this.opts.mobile ? 0.04 : 0.06, this.opts.mobile ? -0.34 : -0.62);
+    if (this.sunrise) this.shift.set(this.opts.mobile ? 0.04 : 0.06, this.opts.mobile ? -0.46 : -0.8); // low enough to clear the words above it
     else if (this.opts.mobile) this.shift.set(0.14 * k, -0.3 * k);
     else this.shift.set(0.36 * k, -0.04 * k);
     cam.updateProjectionMatrix();

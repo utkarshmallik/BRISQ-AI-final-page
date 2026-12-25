@@ -1,11 +1,13 @@
 /* ================= Closing: the town at sunrise, then the footer ================= */
 
+/* the closing scene and the footer share the last screen exactly: at the very bottom of the page
+   the headline, the button and the b are all in view, clear of the nav (--foot-h is set in JS) */
 .close {
   position: relative;
   z-index: 3;
-  height: 100vh;
-  height: 100svh;
-  min-height: 620px;
+  height: calc(100vh - var(--foot-h, 96px));
+  height: calc(100svh - var(--foot-h, 96px));
+  min-height: 520px;
   overflow: hidden;
   background: #f1e4cf;
   color: var(--ink);
@@ -46,7 +48,7 @@
 .close__copy {
   position: relative;
   z-index: 2;
-  padding: clamp(120px, 17vh, 180px) var(--pad) 0;
+  padding: clamp(116px, 15vh, 160px) var(--pad) 0;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -91,6 +93,22 @@
   height: 18px;
   fill: currentColor;
 }
+.foot__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(18px, 2.4vw, 36px);
+}
+.foot__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.foot__links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .foot__link {
   color: var(--lamp);
   text-underline-offset: 4px;
@@ -106,17 +124,29 @@
 
 @media (max-width: 760px) {
   .close {
-    min-height: 600px;
+    min-height: 500px;
   }
   .close__copy {
-    padding-top: calc(110px + env(safe-area-inset-top));
-    gap: 24px;
+    padding-top: calc(112px + env(safe-area-inset-top));
+    gap: 20px;
   }
   .close__copy h2 {
     font-size: 40px;
   }
   .foot {
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 16px;
+    padding-top: 22px;
+  }
+  .foot__links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  .foot__year {
+    font-size: 14px;
   }
 }

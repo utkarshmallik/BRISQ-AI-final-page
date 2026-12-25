@@ -1,18 +1,12 @@
 import gsap from "gsap";
 
 /**
- * Founder and questions. No photo: large serif initials with the lamplight dot from the b,
- * the note in the founder's words, and a signature line.
- * The FAQ uses <details>, so it works with no script at all; with script, answers open and
- * close with a height tween instead of a jump.
+ * Questions. The list uses <details>, so it works with no script at all; with script, answers
+ * open and close with a height tween instead of a jump.
  */
-
-const MONOGRAM = `<span class="founder__initials">UM</span>`;
-
-export function initFounder({ reduce }: { reduce: boolean }) {
-  const root = document.querySelector<HTMLElement>("#founder");
+export function initFaq({ reduce }: { reduce: boolean }) {
+  const root = document.querySelector<HTMLElement>("#questions");
   if (!root) return;
-  root.querySelector<HTMLElement>(".founder__mark")!.innerHTML = MONOGRAM;
 
   root.querySelectorAll<HTMLDetailsElement>(".faq__item").forEach((d) => {
     const summary = d.querySelector("summary")!;

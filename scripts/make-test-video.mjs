@@ -1,0 +1,21 @@
+import { chromium } from "playwright";
+import { writeFileSync } from "node:fs";
+const out = process.argv[2];
+const b = await chromium.launch();
+const p = await b.newPage();
+await p.setContent("<canvas width=1280 height=720></canvas>");
+const data = await p.evaluate(async () => {
+  const c = document.querySelector("canvas"), g = c.getContext("2d");
+  const ac = new AudioContext(); const o = ac.createOscillator(); const d = ac.createMediaStreamDestination(); o.connect(d); o.start();
+  const s = new MediaStream([...c.captureStream(24).getTracks(), ...d.stream.getTracks()]);
+  const r = new MediaRecorder(s, { mimeType: "video/webm;codecs=vp8,opus" }); const parts = [];
+  r.ondataavailable = (e) => parts.push(e.data);
+  const t0 = performance.now(); let raf;
+  const draw = () => { const t = (performance.now() - t0) / 1000; g.fillStyle = "#0E261B"; g.fillRect(0, 0, 1280, 720);
+    g.fillStyle = "#F3F0E6"; g.fillRect(200 + t * 40, 180, 520, 300); g.fillStyle = "#0F3D2E"; g.font = "bold 44px sans-serif"; g.fillText("STAND-IN TEST CLIP " + t.toFixed(1) + "s", 230 + t * 40, 340);
+    g.fillStyle = "rgba(0,0,0,.65)"; g.fillRect(240, 610, 800, 60); g.fillStyle = "#fff"; g.font = "30px sans-serif"; g.fillText("Burned-in caption area (must stay visible)", 290, 650); raf = requestAnimationFrame(draw); };
+  draw(); r.start();
+  await new Promise((res) => setTimeout(res, 12000)); r.stop(); await new Promise((res) => (r.onstop = res)); cancelAnimationFrame(raf);
+  const buf = await new Blob(parts).arrayBuffer(); return Array.from(new Uint8Array(buf));
+});
+writeFileSync(out, Buffer.from(data)); await b.close(); console.log("bytes", data.length);

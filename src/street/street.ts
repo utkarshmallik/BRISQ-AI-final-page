@@ -14,7 +14,7 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export function initStreet({ reduce }: { reduce: boolean }) {
-  const root = document.querySelector<HTMLElement>("#street");
+  const root = document.querySelector<HTMLElement>(".street");
   if (!root) return;
   const track = root.querySelector<HTMLElement>(".street__track")!;
   const stops = Array.from(root.querySelectorAll<HTMLElement>(".stop"));

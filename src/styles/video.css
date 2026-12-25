@@ -1,0 +1,481 @@
+/* ================= Video: a building front at night, the video in its biggest window ================= */
+
+.vid {
+  --facade: #174c3b;
+  --frame: #efe7d3;
+  --inside: #070906; /* the video's own background, sampled from its frames, so the window has no visible edge */
+  position: relative;
+  z-index: 3;
+  background: linear-gradient(180deg, var(--forest-deep) 0%, var(--forest) 38%);
+  color: var(--paper);
+  padding: clamp(96px, 11vw, 160px) var(--pad) 0;
+  overflow: hidden;
+}
+.vid__head {
+  max-width: 1240px;
+  margin: 0 auto clamp(44px, 5vw, 72px);
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.vid__head h2 {
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  max-width: 18ch;
+}
+.vid__head p {
+  color: var(--paper-soft);
+  font-size: clamp(18px, 1.4vw, 21px);
+  max-width: 46ch;
+}
+.vid__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--lamp);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 10px 0;
+}
+.vid__link span {
+  transition: transform 0.4s var(--ease-out);
+}
+.vid__link:hover span {
+  transform: translateX(4px);
+}
+.vid__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* ---------- the building ---------- */
+.vid__bldg {
+  position: relative;
+  max-width: 1380px;
+  margin: 0 auto;
+  background: var(--facade);
+  padding: 0 clamp(20px, 3vw, 44px);
+}
+.vid__cornice {
+  height: 22px;
+  margin: 0 calc(clamp(20px, 3vw, 44px) * -1 - 14px);
+  background: #103a2d;
+  box-shadow: inset 0 -3px 0 rgba(243, 240, 230, 0.7);
+}
+.vid__upper {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: clamp(18px, 3vw, 48px);
+  padding: clamp(26px, 3vw, 40px) clamp(10px, 4vw, 70px);
+}
+.vw {
+  display: block;
+  height: clamp(34px, 3.4vw, 50px);
+  border-radius: 2px;
+  background: #0b2a21;
+  outline: 1.5px solid rgba(243, 240, 230, 0.5);
+  outline-offset: 3px;
+  transition: background-color 0.5s var(--ease-out), box-shadow 0.8s var(--ease-out);
+}
+.vw.on {
+  background: linear-gradient(180deg, #ffd6a6, var(--lamp) 70%);
+  box-shadow: 0 0 0 0 rgba(255, 197, 138, 0);
+}
+.vid__mid {
+  display: grid;
+  grid-template-columns: minmax(56px, 1fr) minmax(0, 1100px) minmax(56px, 1fr);
+  gap: clamp(20px, 3vw, 44px);
+  align-items: center;
+}
+.vid__col {
+  display: grid;
+  gap: clamp(26px, 3vw, 44px);
+  justify-items: center;
+}
+.vw--tall {
+  width: min(100%, 54px);
+  height: clamp(60px, 6vw, 86px);
+}
+
+/* the big window: a slim cream frame, the inside the same colour as the video */
+.vid__window {
+  position: relative;
+  padding: 7px;
+  background: var(--frame);
+  border-radius: 3px;
+}
+.vid__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--inside);
+  border-radius: 1px;
+}
+.vid__poster,
+.vid__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: var(--inside);
+}
+.vid__poster.is-missing {
+  visibility: hidden;
+}
+.vid__video {
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+  cursor: pointer;
+}
+.vid.is-started .vid__video,
+.vid__bldg.is-started .vid__video {
+  opacity: 1;
+}
+.vid__bldg.is-ended .vid__video {
+  opacity: 0;
+}
+
+/* the roller blind: cream slats, a weighted bottom rail with a pull */
+.vid__blind {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(14, 38, 27, 0.14), rgba(14, 38, 27, 0) 20%),
+    repeating-linear-gradient(180deg, #ece3cd 0 26px, #ddd2b8 26px 27.5px, #f2ead6 27.5px 30px);
+  will-change: transform;
+}
+.vid__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12px;
+  background: #cfc2a3;
+  box-shadow: 0 2px 0 rgba(11, 36, 28, 0.25);
+}
+.vid__cord {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: 2px;
+  height: 34px;
+  background: #cfc2a3;
+}
+.vid__cord::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  bottom: -10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cfc2a3;
+}
+.vid__headrail {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 4;
+  height: 10px;
+  background: #d9ccad;
+}
+.vid__bldg.is-open .vid__blind {
+  visibility: hidden;
+}
+
+.vid__big {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 42%;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lamp);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s var(--ease-out), background-color 0.3s var(--ease-out);
+}
+.vid__big[hidden] {
+  display: none;
+}
+.vid__big:hover {
+  transform: scale(1.05);
+  background: #ffd5a8;
+}
+.vid__big svg {
+  width: 34px;
+  height: 34px;
+  fill: currentColor;
+  margin-left: 4px;
+}
+
+/* the end card: the poster again, with what to do next */
+.vid__end {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgba(7, 9, 6, 0.5), rgba(7, 9, 6, 0.84));
+}
+.vid__end[hidden] {
+  display: none;
+}
+.vid__end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* the sill and the lamplight it throws */
+.vid__sill {
+  position: absolute;
+  left: -16px;
+  right: -16px;
+  top: 100%;
+  height: 14px;
+  background: var(--frame);
+  border-radius: 2px;
+  box-shadow: 0 5px 0 #c9bd9f;
+}
+.vid__sill::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 18px;
+  width: 92%;
+  height: 230px;
+  translate: -50% 0;
+  background: radial-gradient(50% 60% at 50% 0%, rgba(255, 197, 138, 0.26), rgba(255, 197, 138, 0.08) 55%, rgba(255, 197, 138, 0));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+.vid__bldg.is-lit .vid__sill::after {
+  opacity: 1;
+}
+
+/* ---------- controls: under the window, never over the captions ---------- */
+.vid__controls {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 52px auto 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+}
+.vid__sound {
+  gap: 10px;
+  flex: none;
+}
+.vid__sound svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+.vid__bar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.vid__icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--paper);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-out);
+}
+.vid__icon:hover {
+  background: rgba(243, 240, 230, 0.1);
+}
+.vid__icon svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+.vid__icon .i-pause,
+.vid__icon .i-sound,
+.vid__icon.is-on .i-play,
+.vid__icon.is-on .i-muted {
+  display: none;
+}
+.vid__icon.is-on .i-pause,
+.vid__icon.is-on .i-sound {
+  display: block;
+}
+.vid__time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  color: var(--paper-soft);
+  min-width: 82px;
+  text-align: right;
+}
+
+/* a slim progress bar with a generous touch area */
+.vid__seek {
+  --p: 0;
+  flex: 1;
+  min-width: 60px;
+  height: 44px;
+  margin: 0 8px;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+.vid__seek::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--lamp) calc(var(--p) * 100%), rgba(243, 240, 230, 0.24) 0);
+}
+.vid__seek::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--lamp) calc(var(--p) * 100%), rgba(243, 240, 230, 0.24) 0);
+}
+.vid__seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--lamp);
+  border: 0;
+}
+.vid__seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lamp);
+  border: 0;
+}
+.vid__seek:focus-visible {
+  outline-offset: 0;
+}
+
+.vid__note {
+  max-width: 1100px;
+  margin: 18px auto 0;
+  padding-bottom: clamp(56px, 6vw, 84px);
+  color: var(--paper-soft);
+  font-size: 15px;
+}
+.vid__bldg.is-error .vid__controls,
+.vid__bldg.is-error .vid__big {
+  display: none;
+}
+
+/* the pavement */
+.vid__ground {
+  height: 16px;
+  margin: 0 calc(var(--pad) * -1 - 400px);
+  background: #164a3a;
+  box-shadow: inset 0 1.5px 0 var(--moss);
+}
+.vid__bldg + .vid__after {
+  height: clamp(40px, 6vw, 90px);
+}
+
+/* ---------- phones: the window takes the full width, the building simplifies ---------- */
+@media (max-width: 760px) {
+  .vid {
+    padding-top: 88px;
+  }
+  .vid__head h2 {
+    font-size: 34px;
+  }
+  .vid__bldg {
+    margin: 0 calc(var(--pad) * -1);
+    padding: 0 10px;
+  }
+  .vid__cornice {
+    margin: 0 -10px;
+    height: 16px;
+  }
+  .vid__upper {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+    padding: 22px 26px;
+  }
+  .vw--d {
+    display: none;
+  }
+  .vw {
+    height: 30px;
+  }
+  .vid__mid {
+    display: block;
+  }
+  .vid__col {
+    display: none;
+  }
+  .vid__window {
+    padding: 5px;
+  }
+  .vid__sill {
+    left: -4px;
+    right: -4px;
+    height: 10px;
+  }
+  .vid__big {
+    width: 68px;
+    height: 68px;
+    margin: -34px 0 0 -34px;
+  }
+  .vid__big svg {
+    width: 28px;
+    height: 28px;
+  }
+  .vid__end-actions .btn {
+    --h: 44px;
+    padding: 0 18px;
+    font-size: 15px;
+  }
+  .vid__controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin: 36px 10px 0;
+  }
+  .vid__sound {
+    width: 100%;
+  }
+  .vid__bar {
+    gap: 0;
+  }
+  .vid__seek {
+    margin: 0 4px;
+  }
+  .vid__time {
+    min-width: 0;
+    font-size: 14px;
+  }
+  .vid__note {
+    margin: 14px 14px 0;
+    padding-bottom: 48px;
+  }
+}
+
+/* reduced motion: no blind, the windows already lit */
+.reduce .vid__blind {
+  display: none;
+}

@@ -1,11 +1,11 @@
-/* ================= Built for businesses that book appointments: forest ================= */
+/* ================= What we build: one street corner, on paper ================= */
 
 .appt {
   position: relative;
   z-index: 3;
-  background: var(--forest);
-  color: var(--paper);
-  padding: clamp(100px, 12vw, 170px) var(--pad) clamp(96px, 10vw, 150px);
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(110px, 12vw, 170px) var(--pad) clamp(96px, 10vw, 150px);
   overflow: hidden;
 }
 .appt__title {
@@ -101,18 +101,18 @@
   width: 70%;
   height: 34px;
   translate: -50% 0;
-  background: radial-gradient(closest-side, rgba(255, 197, 138, 0.42), rgba(255, 197, 138, 0));
+  background: radial-gradient(closest-side, rgba(255, 180, 110, 0.55), rgba(255, 197, 138, 0));
   opacity: 0;
   transition: opacity 0.8s var(--ease-out);
 }
 .appt.is-lit .appt__house::after {
   opacity: 1;
 }
-.appt__art--clinic {
+.appt__art--flow {
   grid-column: 2;
   padding-bottom: 0;
 }
-.appt__art--home {
+.appt__art--shop {
   grid-column: 3;
 }
 
@@ -125,10 +125,10 @@
   grid-column: 1;
   max-width: 30ch;
 }
-.appt__text--clinic {
+.appt__text--flow {
   grid-column: 2;
 }
-.appt__text--home {
+.appt__text--shop {
   grid-column: 3;
 }
 .appt__text h3 {
@@ -137,7 +137,7 @@
 }
 .appt__text p {
   margin-top: 12px;
-  color: var(--paper-soft);
+  color: var(--ink-soft);
   font-size: 17px;
   line-height: 1.6;
 }
@@ -145,7 +145,7 @@
   font-size: clamp(30px, 2.6vw, 38px);
 }
 .appt__text--estate p {
-  color: var(--paper);
+  color: var(--ink);
   font-size: clamp(19px, 1.5vw, 22px);
   line-height: 1.5;
 }
@@ -172,11 +172,98 @@
   }
   .appt__art--estate { order: 1; }
   .appt__text--estate { order: 2; }
-  .appt__art--clinic { order: 3; margin-top: 72px; padding-right: 22%; }
-  .appt__text--clinic { order: 4; }
-  .appt__art--home { order: 5; margin-top: 72px; padding-right: 8%; }
-  .appt__text--home { order: 6; }
+  .appt__art--flow { order: 3; margin-top: 72px; padding-right: 14%; }
+  .appt__text--flow { order: 4; }
+  .appt__art--shop { order: 5; margin-top: 72px; padding-right: 30%; }
+  .appt__text--shop { order: 6; }
   .appt__text {
     margin-top: 28px;
+  }
+}
+
+/* "In development": a plain pill in sentence case, next to the heading */
+.appt__tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 3px 11px 4px;
+  border: 1px solid var(--moss);
+  border-radius: 999px;
+  font: 500 14px/1.3 var(--sans);
+  color: var(--ink-soft);
+  vertical-align: 0.25em;
+  white-space: nowrap;
+}
+.appt__text h3 .appt__tag {
+  font-size: 14px;
+}
+.appt__lede {
+  max-width: min(1240px, 46ch);
+  margin: -24px 0 clamp(48px, 6vw, 80px) max(0px, calc((100% - 1240px) / 2));
+  color: var(--ink-soft);
+  font-size: clamp(18px, 1.4vw, 21px);
+}
+.appt__art--flow .sheet {
+  will-change: transform;
+}
+@media (max-width: 760px) {
+  .appt__lede {
+    margin: -16px 0 48px;
+  }
+  .appt__tag {
+    margin: 8px 0 0;
+    display: table;
+  }
+}
+
+/* right after the hero it slides up over the end of the fly-through, so the light settles into it.
+   (A class, not ".hero + .appt": while pinned, the hero sits inside a pin-spacer wrapper.) */
+.appt--overlap {
+  margin-top: calc(var(--pin, 4) * -18vh);
+  background: linear-gradient(180deg, rgba(243, 240, 230, 0) 0, var(--paper) 22vh);
+  padding-top: clamp(56px, 8vh, 110px);
+}
+.reduce .appt--overlap {
+  margin-top: 0;
+  background: var(--paper);
+  padding-top: clamp(80px, 12vh, 140px);
+}
+
+/* the street corner sits in a window of night on the paper, so its cream trims and lamplight read */
+.appt__scene {
+  isolation: isolate;
+}
+.appt__scene::after {
+  content: "";
+  grid-row: 1;
+  grid-column: 1 / -1;
+  align-self: stretch;
+  margin: -64px -40px -12px;
+  border-radius: 6px 6px 0 0;
+  background: radial-gradient(90% 120% at 30% 100%, #154a39 0%, var(--forest) 55%, var(--forest-deep) 100%);
+  z-index: -1;
+}
+.appt__scene::before {
+  margin: 0 -40px;
+}
+.appt__art--flow,
+.appt__art--shop {
+  padding-bottom: 0;
+}
+@media (max-width: 760px) {
+  .appt__scene::after {
+    display: none;
+  }
+  .appt__art {
+    padding-top: 40px;
+    background: radial-gradient(90% 120% at 30% 100%, #154a39 0%, var(--forest) 60%, var(--forest-deep) 100%);
+  }
+  .appt__art--flow,
+  .appt__art--shop {
+    margin-top: 56px;
+  }
+}
+@media (min-width: 761px) {
+  .appt__title {
+    margin-bottom: clamp(110px, 10vw, 150px);
   }
 }

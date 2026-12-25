@@ -1,3 +1,4 @@
+import { media } from "../lib/media";
 import gsap from "gsap";
 
 /**
@@ -14,6 +15,14 @@ export function initClosing({ reduce }: { reduce: boolean }) {
   const canvas = root.querySelector<HTMLCanvasElement>(".close__canvas")!;
   const year = document.querySelector<HTMLElement>("[data-year]");
   if (year) year.textContent = String(new Date().getFullYear());
+
+  // the closing scene is one screen minus the footer, so both fit together at the bottom
+  const foot = document.querySelector<HTMLElement>(".foot");
+  if (foot) {
+    const setFoot = () => document.documentElement.style.setProperty("--foot-h", `${foot.offsetHeight}px`);
+    new ResizeObserver(setFoot).observe(foot);
+    setFoot();
+  }
 
   let scene: import("../hero/scene").TownScene | null = null;
   let visible = false;
@@ -75,7 +84,7 @@ export function initClosing({ reduce }: { reduce: boolean }) {
   // nothing in the morning scene moves by itself, so a frame is drawn only when the scroll moves it
   let last = NaN;
   gsap.ticker.add((_t, deltaMs) => {
-    if (!onScreen || !scene) return;
+    if (!onScreen || !scene || media.playing) return;
     const p = progress();
     if (Math.abs(p - last) < 0.0004) return;
     last = p;

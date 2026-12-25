@@ -6,11 +6,9 @@
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .05 0 0 0 0 .14 0 0 0 0 .11 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   position: relative;
   z-index: 3;
-  /* slides up over the end of the fly-through, so the light settles into this page */
-  margin-top: calc(var(--pin, 4) * -18vh);
-  background: linear-gradient(180deg, rgba(243, 240, 230, 0) 0, var(--paper) 22vh);
+  background: var(--paper);
   color: var(--ink);
-  padding: clamp(56px, 8vh, 110px) var(--pad) clamp(96px, 14vh, 170px);
+  padding: clamp(80px, 10vh, 130px) var(--pad) clamp(96px, 14vh, 170px);
 }
 .reduce .demo {
   background: var(--paper);
