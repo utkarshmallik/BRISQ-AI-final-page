@@ -1,0 +1,182 @@
+/* ================= Built for businesses that book appointments: forest ================= */
+
+.appt {
+  position: relative;
+  z-index: 3;
+  background: var(--forest);
+  color: var(--paper);
+  padding: clamp(100px, 12vw, 170px) var(--pad) clamp(96px, 10vw, 150px);
+  overflow: hidden;
+}
+.appt__title {
+  max-width: 1240px;
+  margin: 0 auto clamp(48px, 6vw, 88px);
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  max-width: min(1240px, 17ch);
+  margin-left: max(0px, calc((100% - 1240px) / 2));
+}
+
+/* one street corner: three businesses on one ground line, the house given the most room */
+.appt__scene {
+  position: relative;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.55fr 1fr 1.05fr;
+  column-gap: clamp(28px, 3.5vw, 56px);
+  align-items: end;
+}
+.appt__scene::before {
+  /* the shared pavement */
+  content: "";
+  grid-row: 1;
+  grid-column: 1 / -1;
+  align-self: end;
+  height: 12px;
+  margin: 0 calc(var(--pad) * -1);
+  background: #164a3a;
+  box-shadow: 0 1.5px 0 var(--moss);
+  position: relative;
+  z-index: 0;
+  transform: translateY(100%);
+}
+.appt__art {
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  line-height: 0;
+}
+.appt__art .bld {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.appt__art--estate {
+  grid-column: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 4%;
+}
+.appt__house {
+  position: relative;
+  flex: 0 0 72%;
+}
+.appt__props {
+  flex: 0 0 22%;
+}
+.appt__props .props {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+.lamp__head.on {
+  fill: var(--lamp);
+}
+.appt__env {
+  position: absolute;
+  /* lands at the house's door */
+  left: calc(165 / 260 * 100%);
+  bottom: 9%;
+  width: 15%;
+  transform-origin: 50% 100%;
+  translate: -50% 0;
+}
+.appt__env .carrier__env {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(5, 20, 15, 0.35));
+}
+.appt__house::after {
+  /* a pool of light at the door once the house has answered */
+  content: "";
+  position: absolute;
+  left: calc(165 / 260 * 100%);
+  bottom: -14px;
+  width: 70%;
+  height: 34px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgba(255, 197, 138, 0.42), rgba(255, 197, 138, 0));
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out);
+}
+.appt.is-lit .appt__house::after {
+  opacity: 1;
+}
+.appt__art--clinic {
+  grid-column: 2;
+  padding-bottom: 0;
+}
+.appt__art--home {
+  grid-column: 3;
+}
+
+.appt__text {
+  grid-row: 2;
+  margin-top: 48px;
+  max-width: 34ch;
+}
+.appt__text--estate {
+  grid-column: 1;
+  max-width: 30ch;
+}
+.appt__text--clinic {
+  grid-column: 2;
+}
+.appt__text--home {
+  grid-column: 3;
+}
+.appt__text h3 {
+  font-size: clamp(22px, 1.8vw, 26px);
+  line-height: 1.15;
+}
+.appt__text p {
+  margin-top: 12px;
+  color: var(--paper-soft);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.appt__text--estate h3 {
+  font-size: clamp(30px, 2.6vw, 38px);
+}
+.appt__text--estate p {
+  color: var(--paper);
+  font-size: clamp(19px, 1.5vw, 22px);
+  line-height: 1.5;
+}
+
+/* ---------- phones: the corner breaks into three, each on its own bit of pavement ---------- */
+@media (max-width: 760px) {
+  .appt__title {
+    font-size: 34px;
+    margin-left: 0;
+  }
+  .appt__scene {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .appt__scene::before {
+    display: none;
+  }
+  .appt__art {
+    border-bottom: 12px solid #164a3a;
+    box-shadow: 0 1.5px 0 var(--moss);
+    margin: 0 calc(var(--pad) * -1);
+    padding: 0 var(--pad);
+  }
+  .appt__art--estate { order: 1; }
+  .appt__text--estate { order: 2; }
+  .appt__art--clinic { order: 3; margin-top: 72px; padding-right: 22%; }
+  .appt__text--clinic { order: 4; }
+  .appt__art--home { order: 5; margin-top: 72px; padding-right: 8%; }
+  .appt__text--home { order: 6; }
+  .appt__text {
+    margin-top: 28px;
+  }
+}

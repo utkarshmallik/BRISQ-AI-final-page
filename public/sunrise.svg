@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f1e4"/><stop offset="1" stop-color="#efdfc5"/></linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#s)"/>
+  <path d="M0 620 L1440 560 L1440 900 L0 900 Z" fill="#e6d6ba"/>
+  <g fill="#f3ead8" stroke="#d8c09a" stroke-width="2">
+    <path d="M120 700 v-60 l40-30 40 30 v60z"/><path d="M260 690 v-50 l34-26 34 26 v50z"/>
+    <path d="M1080 650 v-56 l38-28 38 28 v56z"/><path d="M1220 640 v-48 l32-24 32 24 v48z"/>
+    <path d="M380 760 v-70 l46-34 46 34 v70z"/><path d="M980 740 v-66 l44-32 44 32 v66z"/>
+  </g>
+  <g fill="#7fa08c"><circle cx="230" cy="690" r="18"/><circle cx="1180" cy="640" r="16"/><circle cx="520" cy="760" r="22"/><circle cx="930" cy="742" r="20"/></g>
+  <g fill="#0f3d2e" transform="translate(640 540) scale(14)">
+    <rect x="0" y="0" width="3" height="12"/>
+    <path fill-rule="evenodd" d="M3.45 5H6.7a3.5 3.5 0 0 1 0 7H3.45ZM6.7 6.75a1.75 1.75 0 1 0 0 3.5a1.75 1.75 0 1 0 0-3.5Z"/>
+  </g>
+  <path d="M640 708 L1000 760 L1000 780 L640 712 Z" fill="#0f3d2e" opacity=".12"/>
+</svg>

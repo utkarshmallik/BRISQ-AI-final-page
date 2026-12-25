@@ -1,0 +1,356 @@
+/* ================= The street: forest, pinned horizontal scroll ================= */
+
+.street {
+  --k: 1.54; /* building scale (a plain number: JS reads it) */
+  --gap: clamp(170px, 15vw, 240px); /* space after each building, where a tree and a lamp stand */
+  --ground: 70%; /* street line, from the top of the frame */
+  --lead: 42vw; /* where the first building starts */
+  position: relative;
+  z-index: 3;
+  background: var(--forest);
+  color: var(--paper);
+}
+.street__frame {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+.street__title {
+  position: relative;
+  z-index: 4;
+  will-change: opacity, transform;
+  padding: clamp(96px, 13vh, 132px) var(--pad) 0;
+  font-size: clamp(34px, 4.2vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+  max-width: 22ch;
+}
+
+.street__track {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  padding-left: var(--lead);
+  padding-right: 34vw;
+  will-change: transform;
+}
+.street__stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+.stop {
+  position: relative;
+  flex: 0 0 calc(var(--w) * var(--k) * 1px + var(--gap));
+  height: 100%;
+}
+.stop__props {
+  position: absolute;
+  bottom: calc(100% - var(--ground));
+  left: calc(var(--w) * var(--k) * 1px + var(--gap) / 2);
+  transform: translateX(-50%);
+  line-height: 0;
+}
+.props {
+  width: calc(140px * var(--k));
+  height: calc(210px * var(--k));
+  display: block;
+  overflow: visible;
+}
+.lamp__head {
+  fill: #31574a;
+  transition: fill 0.5s var(--ease-out);
+}
+.stop.is-lit .lamp__head {
+  fill: var(--lamp);
+}
+.stop__props::after {
+  /* the lamp's own little pool, once the street is lit up to here */
+  content: "";
+  position: absolute;
+  left: 82%;
+  bottom: calc(-12px * var(--k));
+  width: calc(120px * var(--k));
+  height: calc(26px * var(--k));
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(255, 197, 138, 0.32), rgba(255, 197, 138, 0));
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+}
+.stop.is-lit .stop__props::after {
+  opacity: 1;
+}
+
+/* the far rooftops: darker than the sky, a few dim windows, drifting slower than the street */
+.street__far {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - var(--ground));
+  line-height: 0;
+  will-change: transform;
+  z-index: 0;
+}
+.sky {
+  height: calc(260px * var(--k) * 0.82);
+  width: auto;
+  display: block;
+  fill: #0b3426;
+}
+.sky .sky__off {
+  fill: #0e3a2c;
+}
+.sky .sky__on {
+  fill: rgba(255, 197, 138, 0.34);
+}
+.stop__art {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - var(--ground));
+  line-height: 0;
+}
+.bld {
+  width: calc(var(--w) * var(--k) * 1px);
+  height: calc(var(--h) * var(--k) * 1px);
+  display: block;
+  overflow: visible;
+}
+.bld .w {
+  fill: #0b2a21;
+  transition: fill 0.45s var(--ease-out);
+}
+.bld .w.on {
+  fill: var(--lamp);
+}
+.stop__pool {
+  position: absolute;
+  top: var(--ground);
+  left: calc(var(--doorU) * var(--k) * 1px);
+  width: calc(250px * var(--k));
+  height: calc(42px * var(--k));
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 197, 138, 0.42), rgba(255, 197, 138, 0));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.street__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--ground);
+  height: 12px;
+  background: #164a3a;
+  box-shadow: 0 1.5px 0 var(--moss);
+}
+
+/* captions: a fixed row under the street, never moving, so they read at any scroll position.
+   The current step is paper with a lamplight rule; the rest stay readable in soft paper. */
+.street__captions {
+  position: absolute;
+  z-index: 4;
+  left: var(--pad);
+  right: var(--pad);
+  top: calc(var(--ground) + 52px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 36px);
+}
+.cap h3 {
+  font-size: clamp(19px, 1.55vw, 24px);
+  line-height: 1.18;
+  padding-top: 14px;
+  border-top: 2px solid rgba(127, 160, 140, 0.55);
+  color: var(--paper-soft);
+  transition: color 0.4s var(--ease-out), border-color 0.4s var(--ease-out);
+}
+.cap p {
+  margin-top: 10px;
+  color: var(--paper-soft);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.cap.is-past h3 {
+  border-top-color: rgba(255, 197, 138, 0.55);
+}
+.cap.is-current h3 {
+  color: var(--paper);
+  border-top-color: var(--lamp);
+}
+
+/* the envelope and the light it carries */
+.carrier {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.carrier__body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(66px * var(--k));
+  will-change: transform;
+}
+.carrier__body::before {
+  /* the light the envelope carries from door to door */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 197, 138, 0.3), rgba(255, 197, 138, 0.1) 45%, rgba(255, 197, 138, 0));
+  z-index: -1;
+}
+.carrier__env {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 8px rgba(5, 20, 15, 0.35));
+}
+.carrier__pool {
+  position: absolute;
+  left: 0;
+  top: var(--ground);
+  width: calc(150px * var(--k));
+  height: calc(26px * var(--k));
+  margin-top: calc(-13px * var(--k));
+  background: radial-gradient(closest-side, rgba(255, 197, 138, 0.5), rgba(255, 197, 138, 0));
+  will-change: transform, opacity;
+}
+
+@media (max-width: 1200px) {
+  .street {
+    --k: 1.29;
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  .street {
+    --k: 1.15;
+    --gap: 120px;
+    --ground: 69%;
+    --lead: 10vw;
+  }
+  .street__track {
+    padding-right: 18vw;
+  }
+  .street__title {
+    padding-top: calc(92px + env(safe-area-inset-top));
+    font-size: 32px;
+    max-width: 14ch;
+  }
+  /* one step at a time on a phone: the current caption only, swapped cleanly with no half-faded moment */
+  .street__captions {
+    display: block;
+    top: calc(var(--ground) + 40px);
+  }
+  .cap {
+    display: none;
+  }
+  .cap.is-current {
+    display: block;
+    animation: cap-in 0.32s var(--ease-out) both;
+  }
+  .cap h3 {
+    font-size: 23px;
+  }
+  .cap h3 {
+    font-size: 25px;
+  }
+  .cap p {
+    font-size: 17px;
+  }
+}
+
+/* ---------- reduced motion: no pin; each lit building sits above its caption ---------- */
+.street--still .street__frame {
+  height: auto;
+  overflow: visible;
+  padding: 0 var(--pad) 96px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: clamp(18px, 2.4vw, 36px);
+  align-items: end;
+}
+.street--still .street__title {
+  grid-column: 1 / -1;
+  padding-left: 0;
+  padding-right: 0;
+  margin-bottom: 48px;
+}
+.street--still .street__track,
+.street--still .street__stops,
+.street--still .street__captions {
+  display: contents;
+}
+.street--still .stop {
+  grid-row: 2;
+  height: auto;
+  border-bottom: 2px solid var(--moss);
+  padding-bottom: 0;
+}
+.street--still .stop__art {
+  position: static;
+}
+.street--still .bld {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+}
+.street--still .cap {
+  grid-row: 3;
+  align-self: start;
+  margin-top: 24px;
+}
+.street--still .cap h3 {
+  border-top: 0;
+  padding-top: 0;
+}
+.street--still .stop__props,
+.street--still .street__far,
+.street--still .stop__pool,
+.street--still .street__ground,
+.street--still .carrier {
+  display: none;
+}
+@media (max-width: 760px) {
+  .street--still .street__frame {
+    grid-template-columns: 1fr;
+  }
+  .street--still .stop,
+  .street--still .cap {
+    grid-row: auto;
+    display: block;
+  }
+  .street--still .stop {
+    margin-top: 40px;
+    width: 62%;
+  }
+  .street--still .cap {
+    animation: none;
+  }
+  .street--still .stop:nth-child(1) { order: 1; }
+  .street--still .cap:nth-child(1) { order: 2; }
+  .street--still .stop:nth-child(2) { order: 3; }
+  .street--still .cap:nth-child(2) { order: 4; }
+  .street--still .stop:nth-child(3) { order: 5; }
+  .street--still .cap:nth-child(3) { order: 6; }
+  .street--still .stop:nth-child(4) { order: 7; }
+  .street--still .cap:nth-child(4) { order: 8; }
+  .street--still .stop:nth-child(5) { order: 9; }
+  .street--still .cap:nth-child(5) { order: 10; }
+}
+
+@keyframes cap-in {
+  from { transform: translateY(10px); }
+  to { transform: none; }
+}

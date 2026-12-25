@@ -1,0 +1,214 @@
+.hero {
+  position: relative;
+  background: var(--forest);
+}
+.hero__stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 66% 46%, #154a39 0%, var(--forest) 48%, var(--forest-deep) 100%);
+  isolation: isolate;
+}
+.hero.is-paper .hero__stage {
+  background: var(--paper);
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-out);
+}
+.hero.is-ready .hero__canvas {
+  opacity: 1;
+}
+
+.hero__fallback {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 60%;
+  height: 92%;
+  display: none;
+}
+@media (max-width: 760px) {
+  .hero__fallback {
+    width: 100%;
+    height: 44%;
+  }
+}
+.hero__fallback svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.no-webgl .hero__fallback {
+  display: block;
+}
+.no-webgl .hero__canvas {
+  display: none;
+}
+
+/* Keeps the headline legible over the model without a visible box. */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--scrim, 1);
+  background:
+    linear-gradient(90deg, rgba(9, 37, 28, 0.82) 0%, rgba(9, 37, 28, 0.55) 34%, rgba(9, 37, 28, 0) 60%),
+    linear-gradient(0deg, rgba(9, 37, 28, 0.55) 0%, rgba(9, 37, 28, 0) 32%);
+}
+
+/* The lantern light that becomes paper. Driven entirely by JS custom properties. */
+.hero__wash {
+  --wx: 50%;
+  --wy: 50%;
+  --wr: 0px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--wash, 0);
+  background: radial-gradient(
+    circle at var(--wx) var(--wy),
+    #f3f0e6 0,
+    #f3f0e6 calc(var(--wr) * 0.46),
+    #ffe7cc calc(var(--wr) * 0.7),
+    #ffd3a2 calc(var(--wr) * 0.975),
+    rgba(255, 201, 146, 0.4) calc(var(--wr) * 1.005),
+    rgba(255, 197, 138, 0.12) calc(var(--wr) * 1.09),
+    rgba(255, 197, 138, 0) calc(var(--wr) * 1.26)
+  );
+}
+.hero__wash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: var(--solid, 0);
+}
+
+.hero__copy {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  bottom: clamp(48px, 11vh, 128px);
+  width: min(700px, 48vw);
+  opacity: var(--copy, 1);
+  transform: translate3d(0, var(--copy-y, 0px), 0);
+  will-change: transform, opacity;
+}
+.hero.copy-hidden .hero__copy {
+  visibility: hidden;
+}
+.hero__title {
+  font-size: clamp(44px, 5.6vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+  color: var(--paper);
+}
+.hero__sub {
+  margin-top: 26px;
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--paper-soft);
+}
+.hero__actions {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__lines {
+  position: absolute;
+  z-index: 2;
+  left: var(--pad);
+  bottom: clamp(48px, 12vh, 140px);
+  width: min(620px, 46vw);
+  pointer-events: none;
+}
+.hero__line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  color: var(--paper);
+  text-wrap: balance;
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  text-shadow: 0 1px 24px rgba(9, 37, 28, 0.7);
+}
+
+@media (max-width: 760px) {
+  .hero__scrim {
+    background:
+      linear-gradient(180deg, rgba(9, 37, 28, 0.9) 0%, rgba(9, 37, 28, 0.62) 42%, rgba(9, 37, 28, 0) 66%),
+      linear-gradient(0deg, rgba(9, 37, 28, 0.6) 0%, rgba(9, 37, 28, 0) 28%);
+  }
+  .hero__copy {
+    top: calc(104px + env(safe-area-inset-top));
+    bottom: auto;
+    width: auto;
+    right: var(--pad);
+  }
+  .hero__title {
+    font-size: clamp(36px, 10.4vw, 52px);
+    line-height: 1.04;
+  }
+  .hero__sub {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+  .hero__actions {
+    margin-top: 22px;
+  }
+  .hero__actions .btn {
+    --h: 48px;
+    padding: 0 20px;
+    font-size: 15px;
+  }
+  .hero__lines {
+    width: auto;
+    right: var(--pad);
+    bottom: calc(40px + env(safe-area-inset-bottom));
+  }
+  .hero__line {
+    font-size: 25px;
+  }
+}
+
+/* Reduced motion: a still scene, the two lines shown as plain text. */
+.reduce .hero__lines {
+  left: auto;
+  right: var(--pad);
+  width: min(400px, 36vw);
+  display: grid;
+  gap: 14px;
+}
+.reduce .hero__line {
+  position: static;
+  opacity: 1;
+  clip-path: none;
+  font-size: 19px;
+  color: var(--paper-soft);
+}
+@media (max-width: 760px) {
+  .reduce .hero__lines {
+    left: var(--pad);
+    width: auto;
+    bottom: calc(28px + env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .reduce .hero__line {
+    font-size: 16px;
+  }
+}
